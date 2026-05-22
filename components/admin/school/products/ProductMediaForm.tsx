@@ -170,7 +170,7 @@ export default function ProductMediaForm() {
             Video Produk (YouTube URL atau Upload)
           </label>
           <div className="flex gap-4 flex-col sm:flex-row">
-            <div className="flex-grow relative">
+            <div className="grow relative">
               <input
                 type="text"
                 className="w-full pl-10 pr-4 py-3 rounded-lg border border-outline focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all outline-none text-body-md text-primary"

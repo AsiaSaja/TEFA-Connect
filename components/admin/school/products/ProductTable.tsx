@@ -103,7 +103,7 @@ function ToggleSwitch({
     <button
       onClick={() => !disabled && setOn(!on)}
       disabled={disabled}
-      className={`relative inline-flex h-6 w-11 flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+      className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
       } ${on ? "bg-secondary" : "bg-outline-variant"}`}
     >
@@ -158,7 +158,7 @@ export default function ProductTable() {
                 {/* Product */}
                 <td className="px-6 py-4">
                   <div className="flex items-center space-x-4">
-                    <div className="h-14 w-14 rounded-lg bg-surface-container-high overflow-hidden border border-outline-variant flex-shrink-0 relative">
+                    <div className="h-14 w-14 rounded-lg bg-surface-container-high overflow-hidden border border-outline-variant shrink-0 relative">
                       <Image
                         src={product.image}
                         alt={product.name}

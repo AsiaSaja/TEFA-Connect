@@ -1,6 +1,15 @@
 import Image from "next/image";
+import { DEFAULTS } from "@/lib/config";
 
-const products = [
+interface TopProduct {
+  name: string;
+  image: string;
+  sold: number;
+  progress: number;
+  color: string;
+}
+
+const products: TopProduct[] = [
   {
     name: "Custom IoT Kit",
     image:
@@ -26,31 +35,44 @@ export default function TopProducts() {
         Produk Terlaris
       </h4>
       <div className="space-y-4">
-        {products.map((product) => (
-          <div key={product.name} className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden relative">
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                sizes="48px"
-                className="object-cover"
-              />
-            </div>
-            <div className="flex-1">
-              <p className="font-semibold text-body-md text-primary">
-                {product.name}
-              </p>
-              <div className="w-full h-1.5 bg-surface-container-high rounded-full mt-1">
-                <div
-                  className={`h-full ${product.color} rounded-full transition-all duration-500`}
-                  style={{ width: `${product.progress}%` }}
+        {products.map((product) => {
+          const progressPercentage = Math.min(Math.max(product.progress, 0), 100);
+          return (
+            <div key={product.name} className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden relative flex-shrink-0">
+                <Image
+                  src={product.image}
+                  alt={`Produk: ${product.name}`}
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                  loading="lazy"
                 />
               </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-body-md text-primary line-clamp-1">
+                  {product.name}
+                </p>
+                <div 
+                  className="w-full h-1.5 bg-surface-container-high rounded-full mt-1"
+                  role="progressbar"
+                  aria-valuenow={progressPercentage}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${product.name} - ${progressPercentage}% penjualan`}
+                >
+                  <div
+                    className={`h-full ${product.color} rounded-full transition-all duration-500`}
+                    style={{ width: `${progressPercentage}%` }}
+                  />
+                </div>
+              </div>
+              <span className="text-caption font-bold text-on-surface-variant whitespace-nowrap">
+                {product.sold.toLocaleString('id-ID')} Pcs
+              </span>
             </div>
-            <span className="text-caption font-bold">{product.sold} Pcs</span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

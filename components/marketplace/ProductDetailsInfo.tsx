@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useCart } from "@/components/cart/CartContext";
 import { useRouter } from "next/navigation";
+import { DEFAULTS, CONTACT_INFO } from "@/lib/config";
+import { validateQuantity } from "@/lib/validation";
 
 interface ProductDetailsInfoProps {
   product: {
@@ -21,60 +23,57 @@ interface ProductDetailsInfoProps {
 }
 
 export default function ProductDetailsInfo({ product }: ProductDetailsInfoProps) {
-  const stockLimit = product.stockCount || 15;
-  const [quantity, setQuantity] = useState(1);
+  const stockLimit = product.stockCount || DEFAULTS.STOCK_LIMIT;
+  const [quantity, setQuantity] = useState<number>(DEFAULTS.QUANTITY);
   const { addToCart } = useCart();
   const router = useRouter();
   const [isAdded, setIsAdded] = useState(false);
 
-  const increment = () => {
-    if (quantity < stockLimit) {
-      setQuantity(quantity + 1);
-    }
-  };
+  const handleQuantityChange = useCallback((newQuantity: number) => {
+    const { quantity: validatedQty } = validateQuantity(newQuantity, stockLimit);
+    setQuantity(validatedQty);
+  }, [stockLimit]);
 
-  const decrement = () => {
-    if (quantity > 1) {
-      setQuantity(quantity - 1);
-    }
-  };
+  const increment = () => handleQuantityChange(quantity + 1);
+  const decrement = () => handleQuantityChange(quantity - 1);
 
-  const handleAddToCart = () => {
-    addToCart({
+  // Shared cart addition logic
+  const addProductToCart = useCallback((): boolean => {
+    if (!product.priceValue) {
+      console.error("Product price is undefined");
+      return false;
+    }
+
+    const success = addToCart({
       id: product.slug,
       slug: product.slug,
       title: product.title,
-      price: product.priceValue || 0,
-      image: product.image || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=300",
+      price: product.priceValue,
+      image: product.image || DEFAULTS.PRODUCT_IMAGE,
       provider: product.provider,
       category: product.category,
       type: "product",
       quantity: quantity
     });
 
-    setIsAdded(true);
-    setTimeout(() => {
-      setIsAdded(false);
-    }, 3000);
-  };
+    return success;
+  }, [product, quantity, addToCart]);
 
-  const handleBuyNow = () => {
-    addToCart({
-      id: product.slug,
-      slug: product.slug,
-      title: product.title,
-      price: product.priceValue || 0,
-      image: product.image || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=300",
-      provider: product.provider,
-      category: product.category,
-      type: "product",
-      quantity: quantity
-    });
-    router.push("/cart");
-  };
+  const handleAddToCart = useCallback(() => {
+    if (addProductToCart()) {
+      setIsAdded(true);
+      setTimeout(() => setIsAdded(false), 3000);
+    }
+  }, [addProductToCart]);
+
+  const handleBuyNow = useCallback(() => {
+    if (addProductToCart()) {
+      router.push("/cart");
+    }
+  }, [addProductToCart, router]);
 
   const waText = `Halo TEFA Connect, saya tertarik dengan produk *${product.title}* dari *${product.provider}* sebanyak ${quantity} unit. Apakah masih tersedia?`;
-  const waLink = `https://wa.me/628123456789?text=${encodeURIComponent(waText)}`;
+  const waLink = `https://wa.me/${CONTACT_INFO.WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
   return (
     <div className="flex flex-col gap-6 bg-white p-6 md:p-8 rounded-2xl border border-outline-variant shadow-sm relative">

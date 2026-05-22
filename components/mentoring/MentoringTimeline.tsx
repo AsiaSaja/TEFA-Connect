@@ -100,7 +100,7 @@ export default function MentoringTimeline() {
                   </div>
 
                   {/* Central Numeric Bubble Indicator */}
-                  <div className="absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-surface border-4 border-primary shadow-lg flex items-center justify-center text-primary font-bold text-lg z-10 hidden md:flex hover:scale-110 duration-200 transition-transform cursor-pointer">
+                  <div className="absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-surface border-4 border-primary shadow-lg hidden md:flex items-center justify-center text-primary font-bold text-lg z-10 hover:scale-110 duration-200 transition-transform cursor-pointer">
                     <span className="material-symbols-outlined text-primary text-xl font-bold">{step.icon}</span>
                   </div>
 

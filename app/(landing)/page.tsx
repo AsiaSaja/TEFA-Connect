@@ -6,18 +6,35 @@ import Workflow from "@/components/home/Workflow";
 import WhyTefaConnect from "@/components/home/WhyTefaConnect";
 import Consultation from "@/components/home/Consultation";
 import Testimonials from "@/components/home/Testimonials";
+import { ErrorBoundary } from "@/components/common/ErrorBoundary";
 
 export default function HomePage() {
   return (
     <main>
-      <Hero />
-      <MainCategories />
-      <FeaturedProduct />
-      <Workflow />
-      <PopularTraining />
-      <WhyTefaConnect />
-      <Consultation />
-      <Testimonials />
+      <ErrorBoundary>
+        <Hero />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <MainCategories />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <FeaturedProduct />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <Workflow />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <PopularTraining />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <WhyTefaConnect />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <Consultation />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <Testimonials />
+      </ErrorBoundary>
     </main>
   );
 }

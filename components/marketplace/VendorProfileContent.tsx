@@ -131,7 +131,7 @@ export default function VendorProfileContent({
   ];
 
   return (
-    <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-8 w-full flex-grow relative">
+    <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-8 w-full grow relative">
       
       {/* Toast Notification */}
       {toast && (
@@ -390,7 +390,7 @@ export default function VendorProfileContent({
                   setModalSubject("Proposal Kemitraan Strategis");
                   setShowCollabModal(true);
                 }}
-                className="w-full bg-secondary-container hover:bg-sky-200 text-[#001e2d] font-bold text-xs py-3.5 rounded-xl transition-all active:scale-95 shadow-md flex items-center justify-center gap-2 cursor-pointer select-none bg-[#2dbcfe]"
+                className="w-full bg-secondary-container hover:bg-secondary/90 text-on-secondary-container font-bold text-xs py-3.5 rounded-xl transition-all active:scale-95 shadow-md flex items-center justify-center gap-2 cursor-pointer select-none"
               >
                 <span className="material-symbols-outlined text-base">handshake</span>
                 Kerja sama dengan sekolah ini

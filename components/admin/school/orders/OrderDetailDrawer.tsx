@@ -53,7 +53,7 @@ export default function OrderDetailDrawer({
 
       {/* Drawer Container */}
       <div 
-        className={`fixed top-0 right-0 h-full w-full sm:w-[450px] bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-out flex flex-col border-l border-outline-variant ${
+        className={`fixed top-0 right-0 h-full w-full sm:w-112.5 bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-out flex flex-col border-l border-outline-variant ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -136,7 +136,7 @@ export default function OrderDetailDrawer({
             <div className="space-y-4">
               {order.items.map((item, idx) => (
                 <div key={idx} className="flex gap-4 items-center">
-                  <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container flex-shrink-0">
+                  <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-outline-variant/30 bg-surface-container shrink-0">
                     <Image 
                       src={item.image} 
                       alt={item.name} 
@@ -187,12 +187,12 @@ export default function OrderDetailDrawer({
               </h4>
             </div>
             
-            <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/50">
+            <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2.25 before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant/50">
               {order.timeline.map((log, idx) => {
                 const isLatest = idx === 0;
                 return (
                   <div key={idx} className="relative">
-                    <span className={`absolute -left-[21px] top-1 w-3.5 h-3.5 rounded-full border-2 bg-white transition-all ${
+                    <span className={`absolute -left-5.25 top-1 w-3.5 h-3.5 rounded-full border-2 bg-white transition-all ${
                       isLatest 
                         ? "border-secondary ring-4 ring-secondary/15 bg-secondary scale-105" 
                         : "border-outline-variant bg-white"

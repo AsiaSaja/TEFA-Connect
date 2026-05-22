@@ -4,16 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/components/cart/CartContext";
-import { useState, useEffect } from "react";
-
-interface UserSession {
-  isLoggedIn: boolean;
-  user: {
-    name: string;
-    email: string;
-    role: string;
-  };
-}
+import { useState, useEffect, useCallback } from "react";
+import { UserSession } from "@/lib/types";
+import { parseUserSession } from "@/lib/validation";
+import { STORAGE_KEYS, ROUTES } from "@/lib/config";
 
 export default function Header() {
   const pathname = usePathname();
@@ -23,41 +17,58 @@ export default function Header() {
   const [session, setSession] = useState<UserSession | null>(null);
   const [showDropdown, setShowDropdown] = useState(false);
 
-  // Sync session state on mount
-  useEffect(() => {
-    setMounted(true);
-    
-    const checkSession = () => {
-      try {
-        const stored = localStorage.getItem("tefa_user_session");
-        if (stored) {
-          setSession(JSON.parse(stored));
-        } else {
-          setSession(null);
-        }
-      } catch (e) {
+  // Safe session check function
+  const checkSession = useCallback(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.USER_SESSION);
+      if (stored) {
+        const validated = parseUserSession(JSON.parse(stored));
+        setSession(validated);
+      } else {
         setSession(null);
+      }
+    } catch (error) {
+      console.error("Error checking session:", error);
+      setSession(null);
+    }
+  }, []);
+
+  // Only run on client after hydration
+  useEffect(() => {
+    checkSession();
+    setMounted(true);
+
+    // Listen to storage changes across tabs
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEYS.USER_SESSION) {
+        checkSession();
       }
     };
 
-    checkSession();
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, [checkSession]);
 
-    // Listen to local storage changes to reflect auth status immediately across components
-    window.addEventListener("storage", checkSession);
-    
-    return () => {
-      window.removeEventListener("storage", checkSession);
-    };
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("tefa_user_session");
+  const handleLogout = useCallback(() => {
+    localStorage.removeItem(STORAGE_KEYS.USER_SESSION);
     setSession(null);
     setShowDropdown(false);
-    router.push("/");
-    // Trigger header check
-    window.dispatchEvent(new Event("storage"));
-  };
+    router.push(ROUTES.HOME);
+  }, [router]);
+
+  if (!mounted) {
+    return (
+      <header className="sticky top-0 z-50 bg-surface shadow-sm border-b border-outline-variant">
+        <nav className="flex justify-between items-center w-full px-4 md:px-12 max-w-7xl mx-auto h-20">
+          {/* Skeleton loader */}
+          <div className="animate-pulse flex gap-2">
+            <div className="w-10 h-10 rounded-xl bg-surface-container-high" />
+            <div className="w-32 h-6 bg-surface-container-high rounded" />
+          </div>
+        </nav>
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-surface shadow-sm border-b border-outline-variant">

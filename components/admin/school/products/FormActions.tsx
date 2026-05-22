@@ -22,21 +22,21 @@ export default function FormActions() {
         <button
           type="button"
           onClick={() => router.push("/school/products")}
-          className="flex-grow md:flex-grow-0 px-8 py-3 rounded-lg border border-outline text-primary font-bold hover:bg-surface-container-high active:scale-95 transition-all text-body-md cursor-pointer"
+          className="grow md:grow-0 px-8 py-3 rounded-lg border border-outline text-primary font-bold hover:bg-surface-container-high active:scale-95 transition-all text-body-md cursor-pointer"
         >
           Batalkan
         </button>
         
         <button
           type="button"
-          className="flex-grow md:flex-grow-0 px-8 py-3 rounded-lg border border-secondary text-secondary font-bold hover:bg-secondary-fixed active:scale-95 transition-all text-body-md cursor-pointer"
+          className="grow md:grow-0 px-8 py-3 rounded-lg border border-secondary text-secondary font-bold hover:bg-secondary-fixed active:scale-95 transition-all text-body-md cursor-pointer"
         >
           Simpan Draft
         </button>
 
         <button
           type="submit"
-          className="flex-grow md:flex-grow-0 px-10 py-3 rounded-lg bg-primary text-on-primary font-bold shadow-md hover:bg-secondary active:scale-95 transition-all flex items-center justify-center gap-2 text-body-md cursor-pointer"
+          className="grow md:grow-0 px-10 py-3 rounded-lg bg-primary text-on-primary font-bold shadow-md hover:bg-secondary active:scale-95 transition-all flex items-center justify-center gap-2 text-body-md cursor-pointer"
         >
           <span className="material-symbols-outlined text-[20px]">send</span>
           Ajukan Publikasi

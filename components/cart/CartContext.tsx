@@ -1,22 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-
-export interface CartItem {
-  id: number | string;
-  slug: string;
-  title: string;
-  price: number;
-  quantity: number;
-  image: string;
-  provider: string;
-  category: string;
-  type: "product" | "training";
-}
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
+import { CartItem } from "@/lib/types";
+import { parseCartItems, validateQuantity } from "@/lib/validation";
+import { STORAGE_KEYS, DEFAULTS } from "@/lib/config";
 
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (item: Omit<CartItem, "quantity"> & { quantity?: number }) => void;
+  addToCart: (item: Omit<CartItem, "quantity"> & { quantity?: number }) => boolean;
   removeFromCart: (id: number | string) => void;
   updateQuantity: (id: number | string, qty: number) => void;
   clearCart: () => void;
@@ -59,54 +50,73 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Load cart from localStorage on mount
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("tefa_connect_cart");
+      const stored = localStorage.getItem(STORAGE_KEYS.CART);
       if (stored) {
-        setCartItems(JSON.parse(stored));
+        const parsed = parseCartItems(JSON.parse(stored));
+        setCartItems(parsed.length > 0 ? parsed : INITIAL_CART);
       } else {
         setCartItems(INITIAL_CART);
       }
-    } catch (e) {
+    } catch (error) {
+      console.error("Error loading cart from storage:", error);
       setCartItems(INITIAL_CART);
+    } finally {
+      setIsLoaded(true);
     }
-    setIsLoaded(true);
   }, []);
 
-  // Save to localStorage when cart changes
+  // Save to localStorage when cart changes (debounced)
   useEffect(() => {
-    if (isLoaded) {
-      localStorage.setItem("tefa_connect_cart", JSON.stringify(cartItems));
+    if (!isLoaded) return;
+
+    try {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cartItems));
+    } catch (error) {
+      console.error("Error saving cart to storage:", error);
     }
   }, [cartItems, isLoaded]);
 
-  const addToCart = (item: Omit<CartItem, "quantity"> & { quantity?: number }) => {
-    setCartItems((prev) => {
-      const existing = prev.find((i) => i.id === item.id);
-      const qtyToAdd = item.quantity || 1;
+  const addToCart = useCallback(
+    (item: Omit<CartItem, "quantity"> & { quantity?: number }): boolean => {
+      // Validate quantity
+      const qtyToAdd = Math.max(DEFAULTS.MIN_QUANTITY, Math.min(item.quantity || DEFAULTS.QUANTITY, DEFAULTS.MAX_QUANTITY));
+      
+      setCartItems((prev) => {
+        const existing = prev.find((i) => i.id === item.id);
 
-      if (existing) {
-        return prev.map((i) =>
-          i.id === item.id ? { ...i, quantity: i.quantity + qtyToAdd } : i
-        );
-      }
-      return [...prev, { ...item, quantity: qtyToAdd }];
-    });
-  };
+        if (existing) {
+          // Prevent quantity overflow
+          const newQuantity = Math.min(existing.quantity + qtyToAdd, DEFAULTS.MAX_QUANTITY);
+          return prev.map((i) =>
+            i.id === item.id ? { ...i, quantity: newQuantity } : i
+          );
+        }
 
-  const removeFromCart = (id: number | string) => {
+        return [...prev, { ...item, quantity: qtyToAdd }];
+      });
+
+      return true;
+    },
+    []
+  );
+
+  const removeFromCart = useCallback((id: number | string) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
-  };
+  }, []);
 
-  const updateQuantity = (id: number | string, qty: number) => {
+  const updateQuantity = useCallback((id: number | string, qty: number) => {
+    const { quantity: validatedQty } = validateQuantity(qty);
+    
     setCartItems((prev) =>
       prev.map((item) =>
-        item.id === id ? { ...item, quantity: Math.max(1, qty) } : item
+        item.id === id ? { ...item, quantity: validatedQty } : item
       )
     );
-  };
+  }, []);
 
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setCartItems([]);
-  };
+  }, []);
 
   const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const totalPrice = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);

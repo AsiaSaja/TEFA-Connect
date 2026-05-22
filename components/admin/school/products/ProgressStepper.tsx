@@ -23,11 +23,11 @@ export default function ProgressStepper() {
     <div className="mb-12 bg-white rounded-xl shadow-sm p-6 border border-outline-variant transition-all hover:shadow-md">
       <div className="relative flex justify-between items-start">
         {/* Connection Line */}
-        <div className="absolute top-5 left-[8%] right-[8%] h-0.5 bg-surface-container-highest -z-0 hidden md:block" />
+        <div className="absolute top-5 left-[8%] right-[8%] h-0.5 bg-surface-container-highest z-0 hidden md:block" />
         
         {/* Active Line Progress */}
         <div 
-          className="absolute top-5 left-[8%] h-0.5 bg-primary -z-0 hidden md:block transition-all duration-500 ease-out" 
+          className="absolute top-5 left-[8%] h-0.5 bg-primary z-0 hidden md:block transition-all duration-500 ease-out" 
           style={{ width: `${((activeStep - 1) / (steps.length - 1)) * 84}%` }}
         />
 
@@ -57,7 +57,7 @@ export default function ProgressStepper() {
                 )}
               </div>
               <span 
-                className={`text-caption transition-colors duration-300 text-center line-clamp-2 md:line-clamp-none max-w-[80px] md:max-w-none ${
+                className={`text-caption transition-colors duration-300 text-center line-clamp-2 md:line-clamp-none max-w-20 md:max-w-none ${
                   isActive 
                     ? "font-bold text-primary" 
                     : isCompleted

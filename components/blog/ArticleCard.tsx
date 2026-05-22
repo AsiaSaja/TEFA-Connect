@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BlogArticle } from "@/lib/blog";
+import { DEFAULTS } from "@/lib/config";
 
 interface ArticleCardProps {
   article: BlogArticle;
@@ -8,7 +9,10 @@ interface ArticleCardProps {
 
 export default function ArticleCard({ article }: ArticleCardProps) {
   return (
-    <Link href={`/blog/${article.slug}`}>
+    <Link 
+      href={`/blog/${article.slug}`}
+      aria-label={`Baca artikel: ${article.title}`}
+    >
       <div className="bg-surface-container-high rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer group h-full">
         {/* Image */}
         <div className="relative h-48 bg-linear-to-br from-secondary/30 to-tertiary/30 overflow-hidden">
@@ -20,7 +24,8 @@ export default function ArticleCard({ article }: ArticleCardProps) {
             className="object-cover group-hover:scale-110 transition-transform duration-500"
             onError={(e) => {
               const img = e.target as HTMLImageElement;
-              img.style.display = "none";
+              console.warn(`Failed to load image for article: ${article.title}`);
+              img.src = DEFAULTS.ARTICLE_IMAGE;
             }}
           />
         </div>

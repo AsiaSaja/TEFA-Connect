@@ -89,7 +89,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-grow max-w-container-max-width mx-auto w-full px-4 md:px-margin-desktop py-8 md:py-12 space-y-10 md:space-y-12">
+      <div className="grow max-w-container-max-width mx-auto w-full px-4 md:px-margin-desktop py-8 md:py-12 space-y-10 md:space-y-12">
         {/* Core Layout Grid: Gallery & Main Info */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Gallery */}
