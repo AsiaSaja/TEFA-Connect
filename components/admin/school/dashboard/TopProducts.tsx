@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { DEFAULTS } from "@/lib/config";
 
 interface TopProduct {
   name: string;
@@ -39,7 +38,7 @@ export default function TopProducts() {
           const progressPercentage = Math.min(Math.max(product.progress, 0), 100);
           return (
             <div key={product.name} className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden relative flex-shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden relative shrink-0">
                 <Image
                   src={product.image}
                   alt={`Produk: ${product.name}`}

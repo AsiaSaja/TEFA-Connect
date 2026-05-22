@@ -34,7 +34,9 @@ function MarketplaceContent() {
   useEffect(() => {
     const categoryQuery = searchParams.get("category");
     if (categoryQuery) {
-      setActiveCategory(categoryQuery);
+      Promise.resolve().then(() => {
+        setActiveCategory(categoryQuery);
+      });
     }
   }, [searchParams]);
 

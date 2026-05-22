@@ -50,11 +50,10 @@ function LoginContent() {
   // Sync tab selection from query parameters on mount or param change
   useEffect(() => {
     const tabQuery = searchParams.get("tab");
-    if (tabQuery === "register") {
-      setActiveTab("register");
-    } else {
-      setActiveTab("login");
-    }
+    const nextTab = tabQuery === "register" ? "register" : "login";
+    Promise.resolve().then(() => {
+      setActiveTab(nextTab);
+    });
   }, [searchParams]);
 
   // Handle Tab Switch & Sync URL

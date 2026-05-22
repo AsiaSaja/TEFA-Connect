@@ -35,8 +35,12 @@ export default function Header() {
 
   // Only run on client after hydration
   useEffect(() => {
-    checkSession();
-    setMounted(true);
+    const initHeader = () => {
+      checkSession();
+      setMounted(true);
+    };
+
+    Promise.resolve().then(initHeader);
 
     // Listen to storage changes across tabs
     const handleStorageChange = (e: StorageEvent) => {

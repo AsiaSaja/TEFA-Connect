@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { PRODUCTS, type Product } from "@/lib/products";
+import { PRODUCTS } from "@/lib/products";
 
 interface FeaturedProductsProps {
   activeCategory?: string | null;

@@ -139,7 +139,7 @@ export const validateTextLength = (
  */
 export const validateField = (
   field: string,
-  value: any,
+  value: unknown,
   rules: {
     required?: boolean;
     type?: string;
@@ -148,7 +148,7 @@ export const validateField = (
     min?: number;
     max?: number;
     pattern?: RegExp;
-    custom?: (value: any) => boolean;
+    custom?: (value: unknown) => boolean;
   }
 ): ValidationError[] => {
   const errors: ValidationError[] = [];

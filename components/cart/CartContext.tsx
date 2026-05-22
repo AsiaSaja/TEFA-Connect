@@ -49,20 +49,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Load cart from localStorage on mount
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEYS.CART);
-      if (stored) {
-        const parsed = parseCartItems(JSON.parse(stored));
-        setCartItems(parsed.length > 0 ? parsed : INITIAL_CART);
-      } else {
+    const loadCart = () => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEYS.CART);
+        if (stored) {
+          const parsed = parseCartItems(JSON.parse(stored));
+          setCartItems(parsed.length > 0 ? parsed : INITIAL_CART);
+        } else {
+          setCartItems(INITIAL_CART);
+        }
+      } catch (error) {
+        console.error("Error loading cart from storage:", error);
         setCartItems(INITIAL_CART);
+      } finally {
+        setIsLoaded(true);
       }
-    } catch (error) {
-      console.error("Error loading cart from storage:", error);
-      setCartItems(INITIAL_CART);
-    } finally {
-      setIsLoaded(true);
-    }
+    };
+
+    Promise.resolve().then(loadCart);
   }, []);
 
   // Save to localStorage when cart changes (debounced)

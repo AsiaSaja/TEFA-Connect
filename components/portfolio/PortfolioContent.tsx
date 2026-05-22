@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { PORTFOLIO_ITEMS, PortfolioItem } from "@/lib/portfolios";
+import { PORTFOLIO_ITEMS } from "@/lib/portfolios";
 
 const CATEGORIES = [
   "Semua",

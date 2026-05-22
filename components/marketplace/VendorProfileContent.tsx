@@ -615,7 +615,7 @@ export default function VendorProfileContent({
                       </div>
                     </div>
                     <p className="text-on-surface-variant font-medium text-[11px] leading-relaxed italic">
-                      "{r.comment}"
+                      &quot;{r.comment}&quot;
                     </p>
                   </div>
                 </div>

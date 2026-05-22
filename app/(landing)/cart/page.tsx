@@ -20,7 +20,9 @@ export default function CartPage() {
 
   // Prevent Next.js hydration issues
   useEffect(() => {
-    setMounted(true);
+    Promise.resolve().then(() => {
+      setMounted(true);
+    });
   }, []);
 
   if (!mounted) {
