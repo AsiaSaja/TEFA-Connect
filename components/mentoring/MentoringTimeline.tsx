@@ -49,7 +49,7 @@ const STEPS: Step[] = [
 export default function MentoringTimeline() {
   return (
     <section className="py-24 bg-surface">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         
         {/* Section Header */}
         <div className="text-center mb-20 space-y-4">
@@ -68,7 +68,7 @@ export default function MentoringTimeline() {
         <div className="relative pt-4">
           
           {/* Vertical central line (desktop only) */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-primary-container hidden md:block opacity-20" />
+          <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-linear-to-b from-primary via-secondary to-primary-container hidden md:block opacity-20" />
 
           {/* Timeline steps */}
           <div className="space-y-12 md:space-y-16">

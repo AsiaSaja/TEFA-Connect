@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image"
 import { useCart } from "@/components/cart/CartContext";
 import { VendorProfile } from "@/lib/vendors";
 import { Product } from "@/lib/products";
@@ -134,7 +135,7 @@ export default function VendorProfileContent({
       
       {/* Toast Notification */}
       {toast && (
-        <div className={`fixed bottom-6 right-6 z-[100] bg-white shadow-2xl py-4 px-6 rounded-2xl flex items-start gap-3.5 border-l-4 ${
+        <div className={`fixed bottom-6 right-6 z-100 bg-white shadow-2xl py-4 px-6 rounded-2xl flex items-start gap-3.5 border-l-4 ${
           toast.type === "success" ? "border-emerald-500 animate-slideIn" : "border-red-500 animate-fadeIn"
         }`}>
           <span className={`material-symbols-outlined font-bold text-2xl ${
@@ -153,7 +154,7 @@ export default function VendorProfileContent({
 
       {/* Collaboration Dialog Modal Overlay */}
       {showCollabModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-primary/45 backdrop-blur-sm animate-fadeIn">
+        <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-primary/45 backdrop-blur-sm animate-fadeIn">
           <div className="bg-white rounded-2xl border border-outline-variant/60 shadow-2xl w-full max-w-lg p-6 relative animate-scaleUp text-left">
             
             <button
@@ -235,13 +236,13 @@ export default function VendorProfileContent({
           className="h-64 md:h-80 w-full bg-cover bg-center relative"
           style={{ backgroundImage: `url('${vendor.bannerImage}')` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-linear-to-t from-primary/70 via-transparent to-transparent"></div>
         </div>
         
         <div className="px-6 pb-6 pt-0 relative flex flex-col md:flex-row items-end md:items-center gap-6 -mt-16">
           <div className="relative shrink-0">
             <div className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white overflow-hidden shadow-lg bg-white flex items-center justify-center p-2">
-              <img
+              <Image
                 className="w-full h-full object-contain"
                 alt={`${vendor.name} Logo`}
                 src={vendor.logoImage}
@@ -249,7 +250,7 @@ export default function VendorProfileContent({
             </div>
           </div>
           
-          <div className="flex-grow text-left w-full md:w-auto mt-4 md:mt-12">
+          <div className="grow text-left w-full md:w-auto mt-4 md:mt-12">
             <h1 className="font-headline-lg text-headline-lg text-[#002147] font-black tracking-tight leading-tight">
               {vendor.name}
             </h1>
@@ -344,7 +345,7 @@ export default function VendorProfileContent({
             
             <div className="mt-6 space-y-4">
               <div className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-secondary text-xl bg-surface-container p-1.5 rounded-xl flex-shrink-0">
+                <span className="material-symbols-outlined text-secondary text-xl bg-surface-container p-1.5 rounded-xl shrink-0">
                   school
                 </span>
                 <div>
@@ -354,7 +355,7 @@ export default function VendorProfileContent({
               </div>
               
               <div className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-secondary text-xl bg-surface-container p-1.5 rounded-xl flex-shrink-0">
+                <span className="material-symbols-outlined text-secondary text-xl bg-surface-container p-1.5 rounded-xl shrink-0">
                   calendar_today
                 </span>
                 <div>
@@ -364,7 +365,7 @@ export default function VendorProfileContent({
               </div>
               
               <div className="flex items-start gap-3">
-                <span className="material-symbols-outlined text-secondary text-xl bg-surface-container p-1.5 rounded-xl flex-shrink-0">
+                <span className="material-symbols-outlined text-secondary text-xl bg-surface-container p-1.5 rounded-xl shrink-0">
                   home
                 </span>
                 <div>
@@ -435,14 +436,14 @@ export default function VendorProfileContent({
                   className="group relative overflow-hidden rounded-2xl bg-white shadow-sm border border-outline-variant/30 transition-all hover:shadow-md text-left flex flex-col h-full"
                 >
                   <div className="h-44 overflow-hidden relative shrink-0 bg-surface-container">
-                    <img
+                    <Image
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       alt={p.title}
                       src={p.image}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 bg-linear-to-t from-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
-                  <div className="p-4 flex-grow flex flex-col justify-between">
+                  <div className="p-4 grow flex flex-col justify-between">
                     <div>
                       <span className="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold mb-2 uppercase tracking-wide">
                         {p.category}
@@ -487,14 +488,14 @@ export default function VendorProfileContent({
                 >
                   <div className="aspect-square bg-surface-container overflow-hidden relative shrink-0">
                     <Link href={`/marketplace/${p.slug}`}>
-                      <img
+                      <Image
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         alt={p.title}
                         src={p.image}
                       />
                     </Link>
                   </div>
-                  <div className="p-4 flex-grow flex flex-col justify-between">
+                  <div className="p-4 grow flex flex-col justify-between">
                     <div>
                       <Link
                         href={`/marketplace/${p.slug}`}
@@ -543,13 +544,13 @@ export default function VendorProfileContent({
                     className="bg-white rounded-2xl border border-outline-variant/30 shadow-sm transition-all hover:shadow-md flex flex-col overflow-hidden text-left h-full group"
                   >
                     <div className="aspect-square bg-surface-container overflow-hidden relative shrink-0">
-                      <img
+                      <Image
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         alt={p.title}
                         src={p.image}
                       />
                     </div>
-                    <div className="p-4 flex-grow flex flex-col justify-between">
+                    <div className="p-4 grow flex flex-col justify-between">
                       <div>
                         <h4 className="font-headline-md text-sm font-extrabold text-[#002147] leading-snug line-clamp-2">
                           {p.title}
@@ -593,7 +594,7 @@ export default function VendorProfileContent({
                   key={idx}
                   className={`flex gap-4 text-left ${idx > 0 ? "pt-6" : ""}`}
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-sky-100 flex-shrink-0 flex items-center justify-center font-extrabold text-[#004c6b] text-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-sky-100 shrink-0 flex items-center justify-center font-extrabold text-[#004c6b] text-xs">
                     {r.reviewerName.includes("PT") ? "PT" : r.reviewerName.substring(0, 2).toUpperCase()}
                   </div>
                   <div>

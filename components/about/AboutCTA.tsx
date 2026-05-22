@@ -20,9 +20,9 @@ export default function AboutCTA() {
 
   return (
     <section ref={sectionRef} className="py-20 md:py-24">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div
-          className={`relative bg-primary-container rounded-[32px] md:rounded-[40px] overflow-hidden p-10 md:p-20 text-center transition-all duration-700 ${
+          className={`relative bg-primary-container rounded-4xl md:rounded-[40px] overflow-hidden p-10 md:p-20 text-center transition-all duration-700 ${
             isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
           }`}
         >

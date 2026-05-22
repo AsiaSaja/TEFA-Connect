@@ -12,8 +12,8 @@ export default function FeaturedArticle({ article }: FeaturedArticleProps) {
       <div className="max-w-5xl mx-auto px-4 md:px-8 py-8 md:py-12 cursor-pointer group">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-surface-container-high rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300">
           {/* Image */}
-          <div className="relative h-64 md:h-96 bg-gradient-to-br from-secondary/30 to-tertiary/30 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent opacity-60" />
+          <div className="relative h-64 md:h-96 bg-linear-to-br from-secondary/30 to-tertiary/30 overflow-hidden">
+            <div className="absolute inset-0 bg-linear-to-tr from-primary/20 to-transparent opacity-60" />
             <Image
               src={article.image}
               alt={article.title}

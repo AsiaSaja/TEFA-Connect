@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image"
 
 export default function AboutStory() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -38,7 +39,7 @@ export default function AboutStory() {
 
   return (
     <section ref={sectionRef} className="py-20 md:py-24 bg-surface-container-lowest">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* Text Content */}
         <div
           className={`transition-all duration-700 ${
@@ -46,7 +47,7 @@ export default function AboutStory() {
           }`}
         >
           <div className="flex items-center gap-2 mb-4">
-            <span className="w-12 h-[2px] bg-secondary-container" />
+            <span className="w-12 h-0.5 bg-secondary-container" />
             <span className="font-label-md text-label-md text-secondary uppercase tracking-[0.15em]">
               Cerita Kami
             </span>
@@ -67,7 +68,7 @@ export default function AboutStory() {
                   className={`flex items-start gap-3 transition-all duration-500`}
                   style={{ transitionDelay: `${(i + 1) * 150}ms` }}
                 >
-                  <span className="material-symbols-outlined text-secondary-container mt-0.5 flex-shrink-0">
+                  <span className="material-symbols-outlined text-secondary-container mt-0.5 shrink-0">
                     {item.icon}
                   </span>
                   <span className="text-body-md">{item.text}</span>
@@ -84,18 +85,22 @@ export default function AboutStory() {
           }`}
         >
           <div className="space-y-4 pt-12">
-            <div className="rounded-2xl overflow-hidden shadow-lg aspect-[3/4] group">
-              <img
+            <div className="rounded-2xl overflow-hidden shadow-lg aspect-3/4 group">
+              <Image
                 alt="Students Working"
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgUZr2gUOnIVuOQ8QbEc5mSdCS_H9m46Q6hjTnm0ErduOvUuenEP6rnllUHdOI6GC6tP5ovXFTlmJ90g-s8RmlxLzbXtGQdvCugXw0__QSPEaQ095sZ4DKHsMwFPlQqxuXDPTCZmslyGelZVCb7d9MF62EtKfANxU4WoWnv_IyKaiXlbcBbJrrBiT6Q-geCz51E4FZoLog8_dQjMgViFPqz3YTzxvZD05FsqQ5Dhs60yqQJsvTXZLCyxnrFy544aczSUOnsshvhng"
               />
             </div>
           </div>
           <div className="space-y-4">
-            <div className="rounded-2xl overflow-hidden shadow-lg aspect-[3/4] group">
-              <img
+            <div className="rounded-2xl overflow-hidden shadow-lg aspect-3/4 group">
+              <Image
                 alt="Tech Collaboration"
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKpCobrtwryUyGW1isflL20LPcSc4p4SOLQ4QHpRPa0gZQn4aXih9gWjlZdzak0RaDzS3Ng3g3OEDxYezRgoJBw8lZc7UBtfcltWVbtauakZnlg1w9edIRFAfaWlRNBnNnD8emOf6lpDzJxseZO2sh74gAubhxB1znWAkw-k_3gezR36LoRp7iP81kU1T0D2_azjaQMs85gps-5RSc46OKVQvOMjIeEZ8uNY6DBxKrDbHmgn19F3OzMBGdJ8UBjGlXVBo67i6ImH8"
               />

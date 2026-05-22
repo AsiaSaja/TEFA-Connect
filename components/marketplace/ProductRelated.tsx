@@ -57,7 +57,7 @@ export default function ProductRelated({ currentProductSlug, category }: Product
             </div>
 
             {/* Description */}
-            <div className="p-5 flex-grow flex flex-col">
+            <div className="p-5 grow flex flex-col">
               <div className="flex items-center gap-1.5 mb-2">
                 <span className="material-symbols-outlined text-yellow-500 text-base" style={{ fontVariationSettings: "'FILL' 1" }}>
                   star

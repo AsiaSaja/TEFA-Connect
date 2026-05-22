@@ -1,7 +1,7 @@
 export default function TrainingDeliverables() {
   return (
     <section className="py-24 bg-primary overflow-hidden text-white">
-      <div className="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-headline-lg text-3xl md:text-headline-lg text-on-primary font-bold">
             Apa yang Anda Dapatkan?

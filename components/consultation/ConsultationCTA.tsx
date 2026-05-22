@@ -1,8 +1,8 @@
 export default function ConsultationCTA() {
   return (
     <section className="py-24 bg-white">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
-        <div className="bg-primary-container rounded-[2rem] p-12 md:p-20 text-center relative overflow-hidden shadow-2xl border border-white/5">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+        <div className="bg-primary-container rounded-4xl p-12 md:p-20 text-center relative overflow-hidden shadow-2xl border border-white/5">
           {/* Radial blur-glow circles */}
           <div className="absolute top-0 left-0 w-64 h-64 bg-secondary/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl z-0" />
           <div className="absolute bottom-0 right-0 w-64 h-64 bg-secondary-container/15 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl z-0" />

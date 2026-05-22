@@ -28,7 +28,7 @@ export default function SolutionsHero() {
         }}
       ></div>
 
-      <div className="max-w-[1280px] mx-auto px-4 md:px-12 flex flex-col lg:flex-row items-center gap-16 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-12 flex flex-col lg:flex-row items-center gap-16 relative z-10">
         
         {/* Left Side: Content */}
         <div className="flex-1 text-center lg:text-left space-y-6">
@@ -57,7 +57,7 @@ export default function SolutionsHero() {
 
         {/* Right Side: Image and Badge */}
         <div className="flex-1 w-full max-w-xl lg:max-w-none relative">
-          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 relative aspect-[4/3] bg-surface-container">
+          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 relative aspect-4/3 bg-surface-container">
             <Image
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLtBhuv-QbBa7ANfzLXgNDG3LjwIooRQMANQtpnXzxc672TI2QOEXRQ1ioY0ezpDZbTqOA2T-rpXNkgyUGbxbwvWUdisG6xWfVsPbkc-ZJ_dOLEB6PDUss9jtWTqjgzkkT1mID6WJcQ3XAPxnJ6WAkUnTMnp4JzC_mhlcZD-t5Y06w4l0JXNB1Hda3lEKFeJCWEIkC6bSiwHKtzS46b50bWVPiLKJWQtMSuUoA12e16cuitnL14wC0CjK1RcBlINI9fK-Fxa_Yh0I"
               alt="Professional Corporate Tech Workspace"

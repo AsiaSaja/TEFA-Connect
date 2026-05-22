@@ -1,6 +1,6 @@
 export default function LearningMethods() {
   return (
-    <section className="py-24 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+    <section className="py-24 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
       <h2 className="font-headline-lg text-3xl md:text-headline-lg text-primary text-center font-bold mb-16">
         Metode Belajar Fleksibel
       </h2>
@@ -16,7 +16,7 @@ export default function LearningMethods() {
           <p className="text-on-surface-variant text-sm mb-6 leading-relaxed">
             Belajar dari mana saja melalui sesi live webinar dan akses rekaman selamanya. Cocok untuk jadwal fleksibel.
           </p>
-          <ul className="text-label-md space-y-3 mb-8 text-left w-full max-w-[200px] mx-auto">
+          <ul className="text-label-md space-y-3 mb-8 text-left w-full max-w-50 mx-auto">
             <li className="flex items-center gap-2.5 text-sm text-primary">
               <span className="material-symbols-outlined text-green-600 text-lg">
                 check_circle
@@ -43,7 +43,7 @@ export default function LearningMethods() {
           <p className="text-white/80 text-sm mb-6 leading-relaxed">
             Tatap muka langsung dengan mentor di lab industri TEFA Connect. Fokus pada praktik hardware dan alat nyata.
           </p>
-          <ul className="text-label-md space-y-3 mb-8 text-left w-full max-w-[200px] mx-auto">
+          <ul className="text-label-md space-y-3 mb-8 text-left w-full max-w-50 mx-auto">
             <li className="flex items-center gap-2.5 text-sm text-secondary-fixed">
               <span className="material-symbols-outlined text-lg">
                 check_circle
@@ -70,7 +70,7 @@ export default function LearningMethods() {
           <p className="text-on-surface-variant text-sm mb-6 leading-relaxed">
             Pelatihan eksklusif di lokasi sekolah atau perusahaan Anda dengan kurikulum yang dicustom sesuai kebutuhan.
           </p>
-          <ul className="text-label-md space-y-3 mb-8 text-left w-full max-w-[200px] mx-auto">
+          <ul className="text-label-md space-y-3 mb-8 text-left w-full max-w-50 mx-auto">
             <li className="flex items-center gap-2.5 text-sm text-primary">
               <span className="material-symbols-outlined text-green-600 text-lg">
                 check_circle

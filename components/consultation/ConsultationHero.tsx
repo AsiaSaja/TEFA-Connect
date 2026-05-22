@@ -14,7 +14,7 @@ export default function ConsultationHero() {
         />
       </div>
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12 items-center w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12 items-center w-full">
         <div className="space-y-6">
           <h1 className="font-display-lg text-4xl md:text-5xl lg:text-display-lg font-extrabold mb-6 leading-tight tracking-tight">
             Konsultasi Pembangunan TEFA Berbasis Industri

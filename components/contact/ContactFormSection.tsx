@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image"
 
 const quickActions = [
   {
@@ -64,7 +65,7 @@ export default function ContactFormSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-20 md:py-24 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16"
+      className="py-20 md:py-24 max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16"
     >
       {/* Contact Form */}
       <div
@@ -220,8 +221,8 @@ export default function ContactFormSection() {
         </div>
 
         {/* Map Card */}
-        <div className="relative h-[260px] md:h-[280px] rounded-2xl overflow-hidden border border-outline-variant group">
-          <img
+        <div className="relative h-65 md:h-70 rounded-2xl overflow-hidden border border-outline-variant group">
+          <Image
             alt="Lokasi Kantor"
             className="w-full h-full object-cover grayscale opacity-80 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqEj1rWqU0cmx6gEBksUsyWmyZVhU15_HkOU2oFJJfI4i_aUiqhmpT3ImxFbsWk-bJDhcQL4Z388G3V2WPLzsRgwKYLolP-2WDqIVA3fpiPWC3z1EF7PzAQT2Tuhhy4CheAQBiSMzS5WMHcgsxC3bRkKPnYefCEf-uX4ecHVHyeUqNxTTGpkL1PyBonI-vMvXgtzRf-pz4k-xYEs9_hUiKPb0Oo5b4T-2NdA3EpWQVfWOQZHtLkU1oWSnd3RyX7x-bjQ1tBbwMBxE"

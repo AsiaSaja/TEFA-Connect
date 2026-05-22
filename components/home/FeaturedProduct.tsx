@@ -14,7 +14,7 @@ interface Product {
 
 const ProductCard: React.FC<{ product: Product }> = ({ product }) => (
   <div className="bg-white rounded-2xl overflow-hidden border border-outline-variant hover:shadow-xl transition-all group">
-    <div className="h-48 relative bg-gradient-to-br from-primary/20 to-secondary/20 overflow-hidden">
+    <div className="h-48 relative bg-linear-to-br from-primary/20 to-secondary/20 overflow-hidden">
       <Image
         src={product.image}
         alt={product.title}
@@ -22,7 +22,7 @@ const ProductCard: React.FC<{ product: Product }> = ({ product }) => (
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
         className="object-cover group-hover:scale-105 transition-transform duration-500"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent pointer-events-none" />
       <span
         className={`absolute top-4 left-4 ${product.categoryClass} text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold z-10`}
       >
@@ -108,7 +108,7 @@ const products: Product[] = [
 export default function FeaturedProducts() {
   return (
     <section className="py-20 bg-surface-container-low">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
           <div>
             <h2 className="font-headline-lg text-headline-lg text-primary mb-2">

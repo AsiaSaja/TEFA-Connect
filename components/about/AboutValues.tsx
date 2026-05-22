@@ -19,7 +19,7 @@ export default function AboutValues() {
 
   return (
     <section ref={sectionRef} className="py-20 md:py-24 bg-surface">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop text-center mb-14">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop text-center mb-14">
         <h2
           className={`font-headline-lg text-headline-lg text-primary mb-4 transition-all duration-600 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -38,12 +38,12 @@ export default function AboutValues() {
       </div>
 
       <div
-        className={`max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-6 gap-5 transition-all duration-700 delay-200 ${
+        className={`max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-6 gap-5 transition-all duration-700 delay-200 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
         {/* Kolaborasi - Large */}
-        <div className="md:col-span-3 bg-white p-8 md:p-10 rounded-3xl border border-outline-variant hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-[280px] md:min-h-[300px] group">
+        <div className="md:col-span-3 bg-white p-8 md:p-10 rounded-3xl border border-outline-variant hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-70 md:min-h-75 group">
           <span className="material-symbols-outlined text-5xl text-secondary mb-5 transition-transform duration-300 group-hover:scale-110 block">
             group_work
           </span>
@@ -56,7 +56,7 @@ export default function AboutValues() {
         </div>
 
         {/* Inovasi - Large Accent */}
-        <div className="md:col-span-3 bg-secondary p-8 md:p-10 rounded-3xl text-white hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-[280px] md:min-h-[300px] group">
+        <div className="md:col-span-3 bg-secondary p-8 md:p-10 rounded-3xl text-white hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-70 md:min-h-75 group">
           <span className="material-symbols-outlined text-5xl text-white mb-5 transition-transform duration-300 group-hover:scale-110 block">
             lightbulb
           </span>
@@ -67,7 +67,7 @@ export default function AboutValues() {
         </div>
 
         {/* Produktivitas */}
-        <div className="md:col-span-2 bg-white p-8 md:p-10 rounded-3xl border border-outline-variant hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-[230px] md:min-h-[250px] group">
+        <div className="md:col-span-2 bg-white p-8 md:p-10 rounded-3xl border border-outline-variant hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-57.5 md:min-h-62.5 group">
           <span className="material-symbols-outlined text-5xl text-secondary mb-5 transition-transform duration-300 group-hover:scale-110 block">
             precision_manufacturing
           </span>
@@ -80,7 +80,7 @@ export default function AboutValues() {
         </div>
 
         {/* Keberlanjutan */}
-        <div className="md:col-span-2 bg-primary-container p-8 md:p-10 rounded-3xl hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-[230px] md:min-h-[250px] group">
+        <div className="md:col-span-2 bg-primary-container p-8 md:p-10 rounded-3xl hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-57.5 md:min-h-62.5 group">
           <span className="material-symbols-outlined text-5xl text-secondary-container mb-5 transition-transform duration-300 group-hover:scale-110 block">
             eco
           </span>
@@ -93,7 +93,7 @@ export default function AboutValues() {
         </div>
 
         {/* Dampak Nyata */}
-        <div className="md:col-span-2 bg-white p-8 md:p-10 rounded-3xl border border-outline-variant hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-[230px] md:min-h-[250px] group">
+        <div className="md:col-span-2 bg-white p-8 md:p-10 rounded-3xl border border-outline-variant hover:shadow-xl transition-all duration-300 flex flex-col justify-end min-h-5.75 md:min-h-62.5 group">
           <span className="material-symbols-outlined text-5xl text-secondary mb-5 transition-transform duration-300 group-hover:scale-110 block">
             ads_click
           </span>

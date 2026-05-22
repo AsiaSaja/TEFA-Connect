@@ -40,7 +40,7 @@ export default function SolutionsWorkflow() {
       {/* Background glow effects */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="max-w-[1280px] mx-auto px-4 md:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-12 relative z-10">
         
         {/* Section Header */}
         <h2 className="font-display-lg text-headline-lg text-center mb-24 font-bold">
@@ -51,7 +51,7 @@ export default function SolutionsWorkflow() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
           
           {/* Horizontal Connection Line (Desktop only) */}
-          <div className="hidden md:block absolute top-8 left-12 right-12 h-1 bg-white/10 -z-0"></div>
+          <div className="hidden md:block absolute top-8 left-12 right-12 h-1 bg-white/10 z-0"></div>
 
           {STEPS.map((step) => (
             <div

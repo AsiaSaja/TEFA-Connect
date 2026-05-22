@@ -94,7 +94,7 @@ export default function ContactFAQ() {
                   {faq.question}
                 </span>
                 <span
-                  className={`material-symbols-outlined text-outline flex-shrink-0 transition-transform duration-300 ${
+                  className={`material-symbols-outlined text-outline shrink-0 transition-transform duration-300 ${
                     openIndex === i ? "rotate-180 text-secondary" : ""
                   }`}
                 >

@@ -22,8 +22,8 @@ export default function Consultation() {
 
   return (
     <section className="py-24 bg-surface">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
-        <div className="bg-primary-container rounded-[2rem] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-hidden relative shadow-2xl">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+        <div className="bg-primary-container rounded-4xl p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-hidden relative shadow-2xl">
           {/* Decorative background shapes */}
           <div className="absolute -right-20 -top-20 w-80 h-80 bg-secondary rounded-full opacity-20 blur-3xl" />
           <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-secondary-container rounded-full opacity-10 blur-3xl" />

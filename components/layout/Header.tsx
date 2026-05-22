@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/components/cart/CartContext";
 import { useState, useEffect } from "react";
@@ -60,9 +61,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-surface shadow-sm border-b border-outline-variant">
-      <nav className="flex justify-between items-center w-full px-4 md:px-12 max-w-[1280px] mx-auto h-20">
+      <nav className="flex justify-between items-center w-full px-4 md:px-12 max-w-7xl mx-auto h-20">
         <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-primary/20">
+          <div className="w-10 h-10 rounded-xl bg-linear-to-tr from-primary to-secondary flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-primary/20">
             T
           </div>
           <span className="font-extrabold text-xl tracking-tight text-primary">
@@ -199,14 +200,14 @@ export default function Header() {
                     onClick={() => setShowDropdown(!showDropdown)}
                     className="flex items-center gap-2 pl-1 select-none cursor-pointer group"
                   >
-                    <div className="relative w-8 h-8 rounded-full overflow-hidden border border-outline-variant group-hover:border-secondary transition-colors shadow-sm flex-shrink-0">
-                      <img
+                    <div className="relative w-8 h-8 rounded-full overflow-hidden border border-outline-variant group-hover:border-secondary transition-colors shadow-sm shrink-0">
+                      <Image
                         src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop"
                         alt="User Avatar"
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="flex flex-col text-left max-w-[80px]">
+                    <div className="flex flex-col text-left max-w-20">
                       <span className="text-[10px] font-extrabold text-primary leading-tight truncate">{session.user.name}</span>
                       <span className="text-[9px] text-on-surface-variant font-medium truncate">{session.user.role}</span>
                     </div>

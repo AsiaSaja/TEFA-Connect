@@ -17,7 +17,7 @@ export default function PopularArticles({ articles }: PopularArticlesProps) {
         {articles.slice(0, 5).map((article, index) => (
           <Link key={article.id} href={`/blog/${article.slug}`}>
             <div className="flex gap-3 pb-4 border-b border-outline-variant last:border-b-0 hover:opacity-80 transition-opacity cursor-pointer group">
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                 <span className="flex items-center justify-center w-8 h-8 bg-secondary/20 text-secondary rounded-full font-bold text-sm">
                   {index + 1}
                 </span>

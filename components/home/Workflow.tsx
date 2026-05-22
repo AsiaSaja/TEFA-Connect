@@ -8,7 +8,7 @@ export default function Workflow() {
 
   return (
     <section className="py-20 bg-primary text-on-primary">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="text-center mb-16">
           <h2 className="font-headline-lg text-headline-lg mb-4">Cara Kerja Platform</h2>
           <p className="text-on-primary-container max-w-2xl mx-auto">

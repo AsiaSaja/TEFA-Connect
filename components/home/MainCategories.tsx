@@ -41,7 +41,7 @@ export default function MainCategories() {
 
   return (
     <section className="py-20 bg-surface">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="text-center mb-16">
           <h2 className="font-headline-lg text-headline-lg text-primary mb-4">
             Layanan Utama Kami

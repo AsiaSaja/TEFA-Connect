@@ -34,7 +34,7 @@ const ITEMS: PortfolioItem[] = [
 export default function SolutionsPortfolio() {
   return (
     <section className="py-24 bg-white">
-      <div className="max-w-[1280px] mx-auto px-4 md:px-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-12">
         
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
@@ -61,7 +61,7 @@ export default function SolutionsPortfolio() {
               />
               
               {/* Overlay with sliding effect on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent flex flex-col justify-end p-8 translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+              <div className="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/40 to-transparent flex flex-col justify-end p-8 translate-y-4 group-hover:translate-y-0 transition-all duration-300">
                 <h4 className="text-white font-headline-md text-xl md:text-2xl font-bold tracking-tight mb-1">
                   {item.title}
                 </h4>

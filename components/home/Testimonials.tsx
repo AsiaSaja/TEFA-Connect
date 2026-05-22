@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image"
 
 interface Testimonial {
   quote: string;
@@ -46,7 +47,14 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
     <p className="text-body-md italic text-on-surface-variant mb-8">{testimonial.quote}</p>
     <div className="flex items-center gap-4">
       <div className="w-12 h-12 rounded-full bg-slate-200 overflow-hidden">
-        <img className="w-full h-full object-cover" src={testimonial.avatar} alt={testimonial.name} loading="lazy" />
+        <Image 
+          width={48}
+          height={48}
+          className="w-full h-full object-cover" 
+          src={testimonial.avatar} 
+          alt={testimonial.name} 
+          loading="lazy" 
+        />
       </div>
       <div>
         <h5 className="font-bold text-primary">{testimonial.name}</h5>
@@ -59,7 +67,7 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
 export default function Testimonials() {
   return (
     <section className="py-24 bg-surface-container-highest">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="text-center mb-16">
           <h2 className="font-headline-lg text-headline-lg text-primary mb-4">Apa Kata Mereka?</h2>
           <p className="text-on-surface-variant">

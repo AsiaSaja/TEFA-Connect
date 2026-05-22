@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function PopularTraining() {
   return (
     <section className="py-24 bg-surface">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="mb-12">
           <h2 className="font-headline-lg text-headline-lg text-primary mb-2">Training Terpopuler</h2>
           <p className="text-on-surface-variant">
@@ -22,9 +22,9 @@ export default function PopularTraining() {
                 sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover opacity-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-secondary/40 to-tertiary/40 mix-blend-overlay" />
+              <div className="absolute inset-0 bg-linear-to-br from-secondary/40 to-tertiary/40 mix-blend-overlay" />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/40 to-transparent" />
             <div className="absolute bottom-8 left-8 text-on-primary">
               <span className="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold mb-4 inline-block">
                 MOST POPULAR

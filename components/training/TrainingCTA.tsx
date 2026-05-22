@@ -1,7 +1,7 @@
 export default function TrainingCTA() {
   return (
     <section className="py-24 bg-surface-container-highest border-t border-outline-variant">
-      <div className="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto text-center">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto text-center">
         <div className="max-w-3xl mx-auto space-y-6">
           <h2 className="font-display-lg text-3xl md:text-4xl lg:text-display-lg text-primary font-extrabold leading-tight">
             Butuh training khusus untuk sekolah atau perusahaan?

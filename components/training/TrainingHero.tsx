@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function TrainingHero() {
   return (
-    <section className="relative min-h-[600px] flex items-center overflow-hidden py-12">
+    <section className="relative min-h-150 flex items-center overflow-hidden py-12">
       {/* Background Image Overlay */}
       <div className="absolute inset-0 z-0 bg-primary">
         <Image
@@ -13,10 +13,10 @@ export default function TrainingHero() {
           className="object-cover brightness-[0.25]"
         />
         {/* Soft radial overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-primary via-primary/80 to-transparent" />
       </div>
 
-      <div className="relative z-10 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto text-white w-full">
+      <div className="relative z-10 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto text-white w-full">
         <div className="max-w-3xl space-y-6">
           <h1 className="font-display-lg text-4xl md:text-5xl lg:text-display-lg leading-tight font-extrabold tracking-tight">
             Training Teknologi untuk SMK, Guru, Siswa, dan Industri

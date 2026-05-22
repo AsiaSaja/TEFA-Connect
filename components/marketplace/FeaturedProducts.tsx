@@ -111,7 +111,7 @@ export default function FeaturedProducts({ activeCategory, onClearCategory }: Fe
               </div>
 
               {/* Descriptions */}
-              <div className="p-stack-lg flex-grow flex flex-col">
+              <div className="p-stack-lg grow flex flex-col">
                 <div className="flex items-center gap-1.5 mb-2">
                   <span className="material-symbols-outlined text-yellow-500 text-base" style={{ fontVariationSettings: "'FILL' 1" }}>
                     star
@@ -126,7 +126,7 @@ export default function FeaturedProducts({ activeCategory, onClearCategory }: Fe
                 <h5 className="font-headline-sm text-sm font-bold text-primary mb-2 line-clamp-2">
                   {p.title}
                 </h5>
-                <p className="font-body-md text-xs text-on-surface-variant flex-grow">
+                <p className="font-body-md text-xs text-on-surface-variant grow">
                   {p.stockStatus}
                 </p>
               </div>

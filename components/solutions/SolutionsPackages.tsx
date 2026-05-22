@@ -65,7 +65,7 @@ export default function SolutionsPackages() {
 
   return (
     <section id="solusi-packages" className="py-24 bg-surface-container-low scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto px-4 md:px-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-12">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
@@ -95,7 +95,7 @@ export default function SolutionsPackages() {
               key={pkg.title}
               className="bg-white rounded-2xl border border-outline-variant flex flex-col h-full overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
             >
-              <div className="p-6 flex-grow flex flex-col">
+              <div className="p-6 grow flex flex-col">
                 <div className="mb-4 text-secondary group-hover:scale-110 transition-transform duration-300 w-12 h-12 rounded-xl bg-secondary-container/10 flex items-center justify-center">
                   <span className="material-symbols-outlined text-3xl">
                     {pkg.icon}
@@ -105,7 +105,7 @@ export default function SolutionsPackages() {
                 <h3 className="font-headline-md text-body-lg font-bold text-primary mb-2">
                   {pkg.title}
                 </h3>
-                <p className="font-caption text-caption text-on-surface-variant mb-6 flex-grow leading-relaxed">
+                <p className="font-caption text-caption text-on-surface-variant mb-6 grow leading-relaxed">
                   {pkg.description}
                 </p>
                 
@@ -116,7 +116,7 @@ export default function SolutionsPackages() {
                   </p>
                 </div>
 
-                <ul className="space-y-3 mb-6 flex-grow">
+                <ul className="space-y-3 mb-6 grow">
                   {pkg.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2.5 font-caption text-caption text-on-surface">
                       <span className="material-symbols-outlined text-primary text-base font-bold">
@@ -132,13 +132,13 @@ export default function SolutionsPackages() {
               <div className="p-6 pt-0 flex gap-3">
                 <button
                   onClick={handleConsultClick}
-                  className="flex-grow py-3 border border-outline text-primary rounded-lg font-label-md text-sm font-semibold hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                  className="grow py-3 border border-outline text-primary rounded-lg font-label-md text-sm font-semibold hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
                 >
                   Detail
                 </button>
                 <button
                   onClick={handleConsultClick}
-                  className="flex-grow py-3 bg-secondary text-white rounded-lg font-label-md text-sm font-semibold hover:brightness-110 transition-all active:scale-95 duration-150 shadow-md shadow-secondary/10"
+                  className="grow py-3 bg-secondary text-white rounded-lg font-label-md text-sm font-semibold hover:brightness-110 transition-all active:scale-95 duration-150 shadow-md shadow-secondary/10"
                 >
                   Ajukan
                 </button>

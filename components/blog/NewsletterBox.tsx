@@ -22,7 +22,7 @@ export default function NewsletterBox() {
   };
 
   return (
-    <div className="bg-gradient-to-br from-secondary/20 to-secondary/10 rounded-xl p-6 md:p-8 border border-secondary/30">
+    <div className="bg-linear-to-br from-secondary/20 to-secondary/10 rounded-xl p-6 md:p-8 border border-secondary/30">
       <h3 className="text-lg font-bold text-primary mb-2 flex items-center gap-2">
         <span className="material-symbols-outlined text-secondary">mail</span>
         Newsletter

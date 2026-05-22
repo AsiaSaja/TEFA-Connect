@@ -21,7 +21,7 @@ const SERVICES: ServiceItem[] = [
 export default function SolutionsCategories() {
   return (
     <section className="py-24 bg-surface-bright">
-      <div className="max-w-[1280px] mx-auto px-4 md:px-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-12">
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
           <h2 className="font-display-lg text-headline-lg font-bold text-primary">

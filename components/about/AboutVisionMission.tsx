@@ -45,7 +45,7 @@ export default function AboutVisionMission() {
       ref={sectionRef}
       className="py-20 md:py-24 bg-primary text-white overflow-hidden"
     >
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Vision */}
           <div

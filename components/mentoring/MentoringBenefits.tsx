@@ -53,7 +53,7 @@ export default function MentoringBenefits() {
       <div className="absolute -left-40 top-1/3 w-96 h-96 bg-secondary-container rounded-full opacity-10 blur-[120px] pointer-events-none animate-pulse" />
       <div className="absolute -right-40 bottom-1/4 w-96 h-96 bg-secondary rounded-full opacity-15 blur-[120px] pointer-events-none" />
 
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
         
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">

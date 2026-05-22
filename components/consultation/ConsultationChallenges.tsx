@@ -50,7 +50,7 @@ const CHALLENGES: Challenge[] = [
 export default function ConsultationChallenges() {
   return (
     <section className="py-24 bg-surface-container-low">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="text-center mb-16 space-y-4">
           <h2 className="font-headline-lg text-3xl md:text-headline-lg font-bold text-primary">
             Tantangan Utama TEFA di SMK

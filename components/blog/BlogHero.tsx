@@ -1,6 +1,6 @@
 export default function BlogHero() {
   return (
-    <div className="relative bg-gradient-to-r from-primary/20 to-secondary/20 overflow-hidden pt-20 md:pt-32 pb-16 md:pb-24">
+    <div className="relative bg-linear-to-r from-primary/20 to-secondary/20 overflow-hidden pt-20 md:pt-32 pb-16 md:pb-24">
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />

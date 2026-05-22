@@ -54,7 +54,7 @@ const SERVICES: Service[] = [
 export default function ConsultationServices() {
   return (
     <section className="py-24 bg-white">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="max-w-xl mb-16 space-y-2">
           <span className="text-secondary font-bold font-label-md uppercase tracking-wider text-xs md:text-sm block">
             Solusi Kami
@@ -70,7 +70,7 @@ export default function ConsultationServices() {
               key={index}
               className="bg-white rounded-3xl border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-lg transition-all duration-300 group flex flex-col h-full"
             >
-              <div className="p-8 flex flex-col flex-grow">
+              <div className="p-8 flex flex-col grow">
                 {/* Icon Container */}
                 <div className="w-14 h-14 bg-surface-container-low rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary duration-300 transition-colors shrink-0">
                   <span className="material-symbols-outlined text-secondary text-2xl group-hover:text-white duration-300 transition-colors">
@@ -82,7 +82,7 @@ export default function ConsultationServices() {
                 <h3 className="font-headline-md text-xl font-bold mb-4 text-primary group-hover:text-secondary duration-200 transition-colors">
                   {service.title}
                 </h3>
-                <p className="font-body-md text-sm text-on-surface-variant mb-6 leading-relaxed flex-grow">
+                <p className="font-body-md text-sm text-on-surface-variant mb-6 leading-relaxed grow">
                   {service.description}
                 </p>
 

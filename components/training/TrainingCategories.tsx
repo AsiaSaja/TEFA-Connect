@@ -19,7 +19,7 @@ const CATEGORIES: Category[] = [
 
 export default function TrainingCategories() {
   return (
-    <section className="py-20 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+    <section className="py-20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
       <h2 className="font-headline-lg text-3xl md:text-headline-lg text-center mb-16 text-primary font-bold">
         Kategori Pelatihan Unggulan
       </h2>

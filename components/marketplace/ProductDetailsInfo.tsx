@@ -80,7 +80,7 @@ export default function ProductDetailsInfo({ product }: ProductDetailsInfoProps)
     <div className="flex flex-col gap-6 bg-white p-6 md:p-8 rounded-2xl border border-outline-variant shadow-sm relative">
       {/* Toast Notification */}
       {isAdded && (
-        <div className="fixed bottom-6 right-6 z-[100] bg-white border-l-4 border-emerald-500 shadow-xl py-3.5 px-5 rounded-r-xl flex items-center gap-3 animate-slideIn">
+        <div className="fixed bottom-6 right-6 z-100 bg-white border-l-4 border-emerald-500 shadow-xl py-3.5 px-5 rounded-r-xl flex items-center gap-3 animate-slideIn">
           <span className="material-symbols-outlined text-emerald-500 font-bold">check_circle</span>
           <div className="flex flex-col text-left">
             <span className="text-xs font-bold text-[#002147]">Berhasil Ditambahkan!</span>

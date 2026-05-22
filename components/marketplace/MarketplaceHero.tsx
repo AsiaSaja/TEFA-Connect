@@ -11,7 +11,7 @@ export default function MarketplaceHero() {
   };
 
   return (
-    <section className="relative overflow-hidden hero-gradient text-on-primary py-24 px-4 md:px-margin-desktop md:flex items-center min-h-[600px] gap-gutter rounded-b-3xl shadow-xl">
+    <section className="relative overflow-hidden hero-gradient text-on-primary py-24 px-4 md:px-margin-desktop md:flex items-center min-h-150 gap-gutter rounded-b-3xl shadow-xl">
       {/* Background visual highlight */}
       <div className="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
         <div className="w-full h-full border-l-8 border-secondary-container transform -skew-x-12 translate-x-1/2"></div>

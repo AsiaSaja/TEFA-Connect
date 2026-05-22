@@ -28,7 +28,7 @@ export default function MentoringCTA() {
 
   return (
     <section id="pendampingan-cta" className="py-24 bg-surface-container-lowest">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="bg-primary p-8 md:p-20 rounded-[2.5rem] relative overflow-hidden shadow-2xl border border-white/10 grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Decorative radial glows */}
@@ -68,7 +68,7 @@ export default function MentoringCTA() {
                     <span className="material-symbols-outlined text-white text-3xl font-bold">check</span>
                   </div>
                   <h3 className="font-headline-md text-xl font-bold">Permohonan Terkirim!</h3>
-                  <p className="text-xs text-on-primary-container opacity-85 leading-relaxed max-w-[280px] mx-auto">
+                  <p className="text-xs text-on-primary-container opacity-85 leading-relaxed max-w-70 mx-auto">
                     Terima kasih. Tim konsultan industri kami akan segera menghubungi Anda kembali dalam 1x24 jam untuk koordinasi awal.
                   </p>
                 </div>

@@ -11,8 +11,8 @@ export default function ArticleCard({ article }: ArticleCardProps) {
     <Link href={`/blog/${article.slug}`}>
       <div className="bg-surface-container-high rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer group h-full">
         {/* Image */}
-        <div className="relative h-48 bg-gradient-to-br from-secondary/30 to-tertiary/30 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent opacity-60" />
+        <div className="relative h-48 bg-linear-to-br from-secondary/30 to-tertiary/30 overflow-hidden">
+          <div className="absolute inset-0 bg-linear-to-tr from-primary/20 to-transparent opacity-60" />
           <Image
             src={article.image}
             alt={article.title}

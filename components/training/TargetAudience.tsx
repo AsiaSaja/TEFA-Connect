@@ -14,7 +14,7 @@ const TARGETS: Target[] = [
 
 export default function TargetAudience() {
   return (
-    <section className="py-24 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+    <section className="py-24 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
       <h2 className="font-headline-lg text-3xl md:text-headline-lg text-primary text-center font-bold mb-16">
         Target Peserta Training
       </h2>

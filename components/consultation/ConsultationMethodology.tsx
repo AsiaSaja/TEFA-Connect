@@ -38,7 +38,7 @@ export default function ConsultationMethodology() {
       {/* Visual Skew Background Accents */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-secondary-container/5 -skew-x-12 transform translate-x-1/2 z-0" />
 
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop relative z-10 w-full">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop relative z-10 w-full">
         <div className="text-center mb-20 space-y-4">
           <h2 className="font-headline-lg text-3xl md:text-headline-lg font-bold">
             Metodologi Pendampingan
@@ -66,7 +66,7 @@ export default function ConsultationMethodology() {
               <h4 className="font-headline-md text-base md:text-lg font-bold mb-2">
                 {step.title}
               </h4>
-              <p className="font-caption text-xs opacity-80 leading-relaxed max-w-[200px]">
+              <p className="font-caption text-xs opacity-80 leading-relaxed max-w-50">
                 {step.description}
               </p>
             </div>

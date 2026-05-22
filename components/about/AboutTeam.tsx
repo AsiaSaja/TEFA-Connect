@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image"
 
 const teamMembers = [
   {
@@ -52,7 +53,7 @@ export default function AboutTeam() {
 
   return (
     <section ref={sectionRef} className="py-20 md:py-24 bg-surface-container-low">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         <div
           className={`text-center mb-14 transition-all duration-600 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
@@ -78,8 +79,10 @@ export default function AboutTeam() {
               style={{ transitionDelay: `${(i + 1) * 100}ms` }}
             >
               <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-surface-container mx-auto mb-5 overflow-hidden border-4 border-secondary/10 group-hover:border-secondary transition-all duration-300 group-hover:shadow-md">
-                <img
+                <Image
                   alt={member.name}
+                  width={96}
+                  height={96}
                   className="w-full h-full object-cover"
                   src={member.image}
                 />

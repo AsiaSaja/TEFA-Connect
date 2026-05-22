@@ -3,7 +3,7 @@
 export default function SolutionsCTA() {
   return (
     <section id="solusi-cta" className="py-24 bg-surface scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto px-4 md:px-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-12">
         <div className="bg-secondary-container rounded-[40px] p-12 md:p-20 text-center relative overflow-hidden shadow-lg border border-outline-variant/20">
           
           {/* Decorative Blurry Spheres */}

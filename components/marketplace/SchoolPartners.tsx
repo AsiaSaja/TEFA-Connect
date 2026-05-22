@@ -54,7 +54,7 @@ const PARTNERS: SchoolPartner[] = [
 export default function SchoolPartners() {
   return (
     <section className="py-24 px-4 md:px-margin-desktop bg-white">
-      <div className="max-w-[1280px] mx-auto">
+      <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
           <h2 className="font-display-lg text-headline-lg font-bold text-primary">
@@ -88,14 +88,14 @@ export default function SchoolPartners() {
               </div>
 
               {/* Card Body */}
-              <div className="p-6 flex-grow flex flex-col">
+              <div className="p-6 grow flex flex-col">
                 <span className="text-xs font-semibold text-secondary mb-1">
                   {partner.sector}
                 </span>
                 <h4 className="font-headline-md text-body-lg font-bold text-primary group-hover:text-secondary transition-colors mb-2">
                   {partner.name}
                 </h4>
-                <p className="font-caption text-caption text-on-surface-variant leading-relaxed mb-4 flex-grow italic">
+                <p className="font-caption text-caption text-on-surface-variant leading-relaxed mb-4 grow italic">
                   &ldquo;{partner.highlight}&rdquo;
                 </p>
 

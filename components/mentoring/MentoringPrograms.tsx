@@ -72,7 +72,7 @@ export default function MentoringPrograms() {
 
   return (
     <section id="pendampingan-programs" className="py-24 bg-surface-container-lowest">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">

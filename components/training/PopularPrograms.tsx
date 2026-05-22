@@ -91,7 +91,7 @@ const PROGRAMS: Program[] = [
 export default function PopularPrograms() {
   return (
     <section className="py-20 bg-surface-container-low">
-      <div className="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
           <div>
             <h2 className="font-headline-lg text-3xl md:text-headline-lg text-primary font-bold mb-2">
@@ -129,7 +129,7 @@ export default function PopularPrograms() {
               </div>
 
               {/* Card Body */}
-              <div className="p-6 flex flex-col flex-grow">
+              <div className="p-6 flex flex-col grow">
                 <div className="flex justify-between items-start gap-4 mb-3">
                   <h3 className="font-headline-md text-lg font-bold text-primary leading-tight">
                     {program.title}
@@ -157,7 +157,7 @@ export default function PopularPrograms() {
                   </span>
                 </div>
 
-                <p className="text-on-surface-variant text-sm leading-relaxed mb-6 flex-grow">
+                <p className="text-on-surface-variant text-sm leading-relaxed mb-6 grow">
                   {program.description}
                 </p>
 

@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-linear-to-l from-secondary to-transparent rounded-l-full blur-3xl" />
       </div>
-      <div className="max-w-[1280px] mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center relative z-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center relative z-10">
         <div className="text-on-primary">
           <h1 className="font-display-lg text-headline-lg-mobile md:text-display-lg mb-6 leading-tight">
             Marketplace Produk, Training, dan Pendampingan TEFA Berbasis Industri
@@ -30,7 +30,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hidden lg:block relative">
-          <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 relative bg-gradient-to-br from-primary/20 to-secondary/20">
+          <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 relative bg-linear-to-br from-primary/20 to-secondary/20">
             <Image
               src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&q=80&w=800"
               alt="Vocational Technology and Engineering Lab"
@@ -39,7 +39,7 @@ export default function Hero() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-t from-primary/30 to-transparent pointer-events-none" />
           </div>
           <div className="absolute -bottom-8 -left-8 glass-card p-6 rounded-2xl shadow-xl max-w-xs">
             <div className="flex items-center gap-4 mb-2">

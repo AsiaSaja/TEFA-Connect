@@ -52,7 +52,7 @@ export default function ContactInfoCards() {
   return (
     <section
       ref={sectionRef}
-      className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop -mt-14 md:-mt-16 relative z-20"
+      className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop -mt-14 md:-mt-16 relative z-20"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter">
         {contactCards.map((card, i) => (

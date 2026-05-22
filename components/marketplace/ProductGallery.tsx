@@ -18,7 +18,7 @@ export default function ProductGallery({ images }: ProductGalleryProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Main Image Frame with zoom hover effect */}
-      <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-outline-variant bg-surface-container flex items-center justify-center group shadow-sm">
+      <div className="relative aspect-4/3 w-full rounded-2xl overflow-hidden border border-outline-variant bg-surface-container flex items-center justify-center group shadow-sm">
         <Image
           src={galleryImages[activeIdx]}
           alt="Product Main View"

@@ -30,7 +30,7 @@ export default function MentoringComparison() {
 
   return (
     <section className="py-24 bg-surface-container-low border-y border-outline-variant/30">
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+      <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
         
         {/* Section Header */}
         <div className="text-center mb-16 space-y-4">
@@ -46,8 +46,8 @@ export default function MentoringComparison() {
         </div>
 
         {/* Comparison Table Container */}
-        <div className="overflow-x-auto rounded-[2rem] border border-outline-variant bg-surface shadow-xl">
-          <table className="w-full border-collapse text-left min-w-[760px]">
+        <div className="overflow-x-auto rounded-4xl border border-outline-variant bg-surface shadow-xl">
+          <table className="w-full border-collapse text-left min-w-190">
             <thead>
               <tr className="bg-primary text-white border-b border-outline-variant">
                 <th className="p-6 font-headline-md text-base md:text-lg font-bold w-2/5">

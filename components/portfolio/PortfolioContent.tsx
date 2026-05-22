@@ -28,7 +28,7 @@ export default function PortfolioContent() {
   return (
     <main className="min-h-screen bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
       {/* Hero Section */}
-      <section className="relative h-[500px] flex items-center overflow-hidden">
+      <section className="relative h-125 flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[#000a1e]/70 mix-blend-multiply z-10"></div>
           <Image
@@ -40,7 +40,7 @@ export default function PortfolioContent() {
             src="https://lh3.googleusercontent.com/aida/ADBb0uiHZf3WfrsSRguEPmHLnqESWWU8f_EhYIR95z2Jo6IJsg2mho8GDPfiTXvx4EfiZ-YtW4yB9XqOI4QyKF0xbOg0Bua7mT5df8ksEM-1slhxqjB_xGLWlIsHiBeNgCZI9-yfZABuSB_gPlEoxZXCl2zoq_70ibuRH3feDxyWckCXqgI9VnT7lHu2GW7D8gkPUevlvsed2VBimOa54DD7aPY_iK0x4ciUwvclcVy63AJEVUMm21ZUBCXwv2g"
           />
         </div>
-        <div className="relative z-20 px-6 md:px-12 max-w-[1280px] mx-auto w-full">
+        <div className="relative z-20 px-6 md:px-12 max-w-7xl mx-auto w-full">
           <div className="max-w-2xl">
             <h1 className="font-display-lg text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
               Portofolio Karya dan Implementasi
@@ -62,8 +62,8 @@ export default function PortfolioContent() {
       </section>
 
       {/* Filter Portofolio */}
-      <section className="py-6 bg-surface-container-low border-b border-outline-variant sticky top-[80px] z-40 backdrop-blur-md bg-opacity-95 shadow-sm">
-        <div className="px-6 md:px-12 max-w-[1280px] mx-auto">
+      <section className="py-6 bg-surface-container-low border-b border-outline-variant sticky top-20 z-40 backdrop-blur-md bg-opacity-95 shadow-sm">
+        <div className="px-6 md:px-12 max-w-7xl mx-auto">
           <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none no-scrollbar">
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -86,7 +86,7 @@ export default function PortfolioContent() {
       </section>
 
       {/* Grid Portofolio */}
-      <section className="py-20 px-6 md:px-12 max-w-[1280px] mx-auto">
+      <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto">
         {filteredItems.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-500">
             {filteredItems.map((project) => (
@@ -108,7 +108,7 @@ export default function PortfolioContent() {
                     </span>
                   </div>
                 </div>
-                <div className="p-6 flex flex-col flex-grow justify-between">
+                <div className="p-6 flex flex-col grow justify-between">
                   <div>
                     <div className="flex justify-between items-start gap-2 mb-2">
                       <h3 className="font-headline-md text-lg md:text-xl font-bold text-primary group-hover:text-secondary transition-colors duration-200 line-clamp-1">
@@ -155,7 +155,7 @@ export default function PortfolioContent() {
 
       {/* Section Highlight Case Study */}
       <section className="py-24 bg-primary text-white">
-        <div className="px-6 md:px-12 max-w-[1280px] mx-auto">
+        <div className="px-6 md:px-12 max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-12 items-center mb-20">
             <div className="lg:w-1/2">
               <h2 className="font-headline-lg text-3xl md:text-4xl font-extrabold mb-6 text-white leading-tight">
@@ -165,7 +165,7 @@ export default function PortfolioContent() {
                 Mempelajari bagaimana kolaborasi strategis antara TEFA SMK dan OSI menghasilkan dampak nyata bagi industri dan pendidikan.
               </p>
             </div>
-            <div className="lg:w-1/2 flex justify-end w-full relative h-[320px] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="lg:w-1/2 flex justify-end w-full relative h-80 rounded-2xl overflow-hidden shadow-2xl">
               <Image
                 alt="Collaboration Illustration"
                 fill
@@ -253,7 +253,7 @@ export default function PortfolioContent() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 px-6 md:px-12 max-w-[1280px] mx-auto text-center">
+      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto text-center">
         <div className="bg-surface-container rounded-3xl p-8 md:p-16 relative overflow-hidden border border-outline-variant/60 shadow-sm">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#00658d]/5 rounded-full -mr-32 -mt-32"></div>
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#000a1e]/5 rounded-full -ml-24 -mb-24"></div>
