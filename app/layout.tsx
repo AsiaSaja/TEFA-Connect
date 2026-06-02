@@ -1,7 +1,23 @@
+import type { Metadata } from "next";
 import { montserrat, inter } from "./fonts";
 import "./globals.css";
 import { CartProvider } from "@/components/cart/CartContext";
 
+export const metadata: Metadata = {
+  title: {
+    default: "TEFA Connect — Empowering Vocational Excellence",
+    template: "%s | TEFA Connect",
+  },
+  description:
+    "Platform marketplace Teaching Factory yang menghubungkan produk unggulan SMK dengan industri. Marketplace, training, konsultasi, dan pendampingan TEFA dalam satu ekosistem digital.",
+  keywords: ["TEFA", "Teaching Factory", "SMK", "marketplace", "vocational", "training", "OSI"],
+  authors: [{ name: "OSI - TEFA Connect" }],
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "TEFA Connect",
+  },
+};
 export default function RootLayout({
   children,
 }: {

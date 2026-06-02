@@ -79,7 +79,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-caption text-on-primary/60">
-          <p>© 2024 TEFA Connect by OSI. Empowering Vocational Excellence.</p>
+          <p>© 2026 TEFA Connect by OSI. Empowering Vocational Excellence.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>

@@ -1,34 +1,7 @@
-export interface ProjectKarya {
-  title: string;
-  category: string;
-  description: string;
-  image: string;
-}
+import type { ProjectKarya, VendorReview, VendorProfile } from './types';
 
-export interface VendorReview {
-  reviewerName: string;
-  rating: number;
-  comment: string;
-}
+export type { ProjectKarya, VendorReview, VendorProfile };
 
-export interface VendorProfile {
-  name: string;
-  location: string;
-  rating: string;
-  reviewsCount: number;
-  productsCount: number;
-  transactionsCount: string;
-  yearsActive: string;
-  joinedDate: string;
-  badge: string;
-  bannerImage: string;
-  logoImage: string;
-  about: string;
-  departments: string;
-  address: string;
-  projects: ProjectKarya[];
-  reviews: VendorReview[];
-}
 
 export function getVendorSlug(providerName: string): string {
   return providerName
@@ -84,8 +57,14 @@ export const VENDORS_DATA: Record<string, VendorProfile> = {
 };
 
 export const DEFAULT_VENDOR_PROFILE = (name: string): VendorProfile => {
-  const reviewsCount = Math.floor(Math.random() * 80) + 15;
-  const rating = (4.5 + Math.random() * 0.49).toFixed(1);
+  // Deterministic hash from name to avoid hydration mismatch (no Math.random)
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = ((hash << 5) - hash + name.charCodeAt(i)) | 0;
+  }
+  const seed = Math.abs(hash);
+  const reviewsCount = (seed % 80) + 15;
+  const rating = (4.5 + (seed % 50) / 100).toFixed(1);
   return {
     name,
     location: "Indonesia",

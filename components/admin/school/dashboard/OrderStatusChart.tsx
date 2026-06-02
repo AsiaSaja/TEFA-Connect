@@ -17,7 +17,7 @@ export default function OrderStatusChart() {
       </h4>
 
       <div className="flex items-center justify-center h-40 relative">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" minWidth={100} minHeight={100}>
           <PieChart>
             <Pie
               data={orderData}

@@ -1,17 +1,6 @@
-export interface BlogArticle {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  category: string;
-  author: string;
-  date: string;
-  image: string;
-  readTime: number;
-  views: number;
-  featured?: boolean;
-}
+import type { BlogArticle } from './types';
+
+export type { BlogArticle };
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {

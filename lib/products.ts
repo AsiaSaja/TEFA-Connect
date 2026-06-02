@@ -1,15 +1,6 @@
-export interface Product {
-  id: number;
-  slug: string;
-  title: string;
-  category: string;
-  provider: string;
-  rating: number;
-  priceLabel: string;
-  priceValue: number | null;
-  stockStatus: string;
-  image: string;
-}
+import type { Product } from './types';
+
+export type { Product };
 
 export const PRODUCTS: Product[] = [
   {

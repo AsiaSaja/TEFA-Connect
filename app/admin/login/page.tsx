@@ -97,18 +97,19 @@ function LoginContent() {
 
     // Success login mockup session persistence
     const userRole = loginEmail.includes("school") 
-      ? "Sekolah/SMK" 
+      ? "vendor" 
       : loginEmail.includes("vendor") 
-        ? "Vendor Industri" 
+        ? "vendor" 
         : loginEmail.includes("admin") 
-          ? "Admin OSI" 
-          : "Pembeli";
+          ? "super-admin" 
+          : "user";
 
     const userName = registerName || "Dr. Luqman";
 
     const userSession = {
       isLoggedIn: true,
       user: {
+        id: `admin-${Date.now()}`,
         name: userName,
         email: loginEmail,
         role: userRole
@@ -120,17 +121,19 @@ function LoginContent() {
     
     // Redirect based on role
     setTimeout(() => {
-      if (userRole === "Sekolah/SMK") {
-        router.push("/school/dashboard");
-      } else if (userRole === "Vendor Industri") {
-        router.push("/marketplace"); // Vendor industri home
-      } else if (userRole === "Admin OSI") {
+      if (userRole === "vendor") {
+        if (loginEmail.includes("school")) {
+          router.push("/school/dashboard");
+        } else {
+          router.push("/marketplace");
+        }
+      } else if (userRole === "super-admin") {
         router.push("/admin/dashboard"); // Super Admin Dashboard
       } else {
         router.push("/marketplace");
       }
-      // Trigger header check
-      window.dispatchEvent(new Event("storage"));
+      // Trigger header session check in the same tab
+      window.dispatchEvent(new StorageEvent("storage", { key: "tefa_user_session" }));
     }, 2000);
   };
 
@@ -180,16 +183,17 @@ function LoginContent() {
     const userSession = {
       isLoggedIn: true,
       user: {
+        id: `social-${provider.toLowerCase()}-${Date.now()}`,
         name: `User ${provider}`,
         email: `auth.${provider.toLowerCase()}@tefaconnect.id`,
-        role: "Pembeli"
+        role: "user" as const
       }
     };
     localStorage.setItem("tefa_user_session", JSON.stringify(userSession));
     showToast("success", `Berhasil masuk dengan ${provider}!`, "Menghubungkan akun Anda secara aman...");
     setTimeout(() => {
       router.push("/marketplace");
-      window.dispatchEvent(new Event("storage"));
+      window.dispatchEvent(new StorageEvent("storage", { key: "tefa_user_session" }));
     }, 2000);
   };
 
@@ -586,7 +590,7 @@ function LoginContent() {
           </div>
           
           <div className="text-[10px] text-white/50 text-center md:text-right font-medium max-w-xs">
-            © 2024 TEFA Connect by OSI. All rights reserved. Empowering Vocational Excellence.
+            © 2026 TEFA Connect by OSI. All rights reserved. Empowering Vocational Excellence.
           </div>
         </div>
       </footer>

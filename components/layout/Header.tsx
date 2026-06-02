@@ -16,6 +16,7 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   const [session, setSession] = useState<UserSession | null>(null);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   // Safe session check function
   const checkSession = useCallback(() => {
@@ -219,7 +220,9 @@ export default function Header() {
                       <Image
                         src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop"
                         alt="User Avatar"
-                        className="w-full h-full object-cover"
+                        fill
+                        sizes="32px"
+                        className="object-cover"
                       />
                     </div>
                     <div className="flex flex-col text-left max-w-20">
@@ -297,11 +300,68 @@ export default function Header() {
               Sign In
             </Link>
           )}
-          <button className="text-primary p-1">
-            <span className="material-symbols-outlined text-xl">menu</span>
+          <button
+            className="text-primary p-1"
+            onClick={() => setShowMobileMenu(!showMobileMenu)}
+            aria-label="Toggle mobile menu"
+          >
+            <span className="material-symbols-outlined text-xl">
+              {showMobileMenu ? "close" : "menu"}
+            </span>
           </button>
         </div>
       </nav>
+
+      {/* Mobile Navigation Drawer */}
+      {showMobileMenu && (
+        <div className="xl:hidden border-t border-outline-variant bg-surface shadow-lg animate-fadeInDown">
+          <div className="flex flex-col px-4 py-4 gap-1">
+            {[
+              { href: "/", label: "Beranda" },
+              { href: "/marketplace", label: "Marketplace" },
+              { href: "/solusi", label: "Solusi" },
+              { href: "/training", label: "Training" },
+              { href: "/konsultasi", label: "Konsultasi" },
+              { href: "/pendampingan", label: "Pendampingan" },
+              { href: "/portofolio", label: "Portofolio" },
+              { href: "/blog", label: "Blog" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setShowMobileMenu(false)}
+                className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                  pathname === item.href
+                    ? "bg-primary/5 text-secondary font-bold"
+                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            {/* Mobile auth buttons */}
+            {!session?.isLoggedIn && (
+              <div className="flex gap-2 mt-3 pt-3 border-t border-outline-variant">
+                <Link
+                  href="/login?tab=login"
+                  onClick={() => setShowMobileMenu(false)}
+                  className="flex-1 text-center px-4 py-2.5 border border-outline-variant text-[#002147] rounded-xl font-bold text-xs transition-all"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/login?tab=register"
+                  onClick={() => setShowMobileMenu(false)}
+                  className="flex-1 text-center px-4 py-2.5 bg-[#002147] text-white rounded-xl font-bold text-xs transition-all"
+                >
+                  Join Now
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   );
 }
